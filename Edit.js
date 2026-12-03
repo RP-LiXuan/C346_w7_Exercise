@@ -34,6 +34,7 @@ const Edit = ({navigation, route}) => {
                 <View style={{margin: 10, flex: 1}}>
                     <Button title='Delete'
                             onPress={() => {
+                                let mydata = JSON.parse(route.params.datastring);
                                 let indexnum = 1
                                 if (route.params.type == "Vowels") {
                                     indexnum = 0;
@@ -42,7 +43,8 @@ const Edit = ({navigation, route}) => {
                                     [{
                                         text: 'Yes', onPress: () => {
                                             mydata[indexnum].data.splice(route.params.index, 1);
-                                            navigation.navigate("Home")
+                                            let stringdata = JSON.stringify(mydata);
+                                            setData(stringdata);
                                         }
                                     },
                                         {text: 'No'}])
